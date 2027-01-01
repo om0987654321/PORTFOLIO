@@ -1,0 +1,20 @@
+/* Arrakis hero: overrides site.css */
+#hero .bg img{object-position:50% 100%; opacity:1; filter:none;}
+#hero .bg::after{background:linear-gradient(to bottom,transparent 78%,var(--black));}
+#core{touch-action:pan-y;}
+.core-off .core-fallback{left:30%;}
+.hero-ui{justify-content:flex-end;}
+.hero-copy h1{font-weight:500;}
+.role{letter-spacing:.18em; text-indent:0; font-family:var(--display);}
+.role span+span::before{content:"|"; margin:0 .9em; color:#ee8a24;}
+.intro-text{font-family:var(--serif); font-style:italic; letter-spacing:.14em; max-width:none;}
+.hero-copy .btn{color:#ee8a24; border:0; background:#ee8a24; padding:1px; clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);}
+.hero-copy .btn span{display:flex; align-items:center; min-height:50px; padding:0 40px; background:#160b05; clip-path:inherit;}
+.hero-copy .btn:hover{color:#fff;}
+@media (min-width:901px){.hero-copy{width:min(46%,660px);} .role{font-size:clamp(.6rem,.8vw,.78rem); white-space:nowrap;}}
+@media (max-width:900px){
+  .hero-ui{justify-content:center;}
+  #hero .bg img{object-position:35% 100%;}
+  .core-off .core-fallback{left:50%;}
+  .role{line-height:2;}
+}

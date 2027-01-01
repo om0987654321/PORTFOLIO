@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Om Nikam's Arrakis — Developer Portfolio</title>
+<meta name="description" content="Portfolio of Om Nikam, B.Tech Computer Technology: Python, web applications, AI and computer vision projects.">
+<meta name="claude:search" content="Om Nikam's Arrakis: a cinematic, Dune-inspired developer portfolio with projects, skills, education, certifications and contact.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a08">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Fraunces:ital,wght@0,300;0,500;0,600;1,300;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.className='js';</script>
+<style>
+/* ---- base + intro (carried over unchanged) ---- */
+:root{
+  --midnight:#0b0906; --charcoal:#17120d; --desert:#3a2416; --sandstone:#c9a077;
+  --gold:#b8863b; --warm:#f3e7d6; --line:rgba(243,231,214,.16);
+  color-scheme: dark;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth; scroll-padding-top:env(safe-area-inset-top,0px);}
+body{
+  background:var(--midnight); color:var(--warm); font-family:'Inter',sans-serif;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  overflow-x:hidden;
+}
+@media (prefers-reduced-motion: reduce){ *{animation-duration:.01ms !important; transition-duration:.01ms !important;} }
+h1,h2,h3{font-family:'Fraunces',serif; font-weight:500; line-height:1.05;}
+a{color:inherit;}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--midnight);}
+
+/* ---- intro ---- */
+#intro{position:fixed; inset:0; z-index:50; background:#000; overflow:hidden;}
+#intro video{width:100%; height:100%; object-fit:cover; display:block;}
+#intro .scrim{position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 58%, rgba(5,3,1,.08), rgba(5,3,1,.62) 76%),
+    linear-gradient(to bottom, rgba(5,3,1,.4), transparent 28%, transparent 62%, rgba(5,3,1,.5));}
+#intro .veil{position:absolute; inset:0; display:flex; align-items:flex-end; justify-content:center; padding-bottom:9vh; z-index:3;
+  background:linear-gradient(to top, rgba(0,0,0,.55), transparent 35%); pointer-events:none;}
+#intro .skip{font-size:.85rem; letter-spacing:.08em; color:var(--warm); opacity:.75; border:1px solid var(--line);
+  padding:.7em 1.4em; border-radius:999px; cursor:pointer; background:rgba(0,0,0,.25); pointer-events:auto;}
+#intro.fading{animation:introFadeOut 1.15s ease forwards;}
+#intro.hidden{display:none;}
+@keyframes introFadeOut{to{opacity:0; visibility:hidden;}}
+
+/* ---- intro typography ---- */
+.intro-title{position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; align-items:center;
+  justify-content:center; text-align:center; padding:0 6vw; pointer-events:none;}
+.t-line{opacity:0; font-family:'Cinzel',serif; will-change:transform,opacity,filter;}
+.t-eyebrow{font-size:clamp(.68rem,1.7vw,.95rem); font-weight:500; letter-spacing:.5em; text-indent:.5em;
+  color:var(--warm); text-transform:uppercase; opacity:0;
+  animation:tFadeUp 1.3s cubic-bezier(.16,.84,.44,1) forwards; animation-delay:.4s;}
+.t-main{font-size:clamp(2.3rem,9.2vw,6.4rem); font-weight:600; letter-spacing:.025em; line-height:1.04;
+  text-transform:uppercase; margin-top:.5em;
+  background:linear-gradient(140deg,#f8e6ba 0%,#dba656 35%,#8c5c22 66%,#f1d194 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  text-shadow:0 0 34px rgba(201,160,80,.4), 0 0 70px rgba(140,92,34,.18);
+  animation:tFadeUp 1.5s cubic-bezier(.16,.84,.44,1) forwards; animation-delay:1.1s;}
+.t-sub{font-size:clamp(1.5rem,5.6vw,3.4rem); font-weight:500; letter-spacing:.38em; text-indent:.38em;
+  text-transform:uppercase; margin-top:.6em;
+  background:linear-gradient(140deg,#f1d194 0%,#c9a077 50%,#8a5a23 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  text-shadow:0 0 36px rgba(201,160,80,.42);
+  animation:tFadeUp 1.5s cubic-bezier(.16,.84,.44,1) forwards; animation-delay:2.1s;}
+@keyframes tFadeUp{
+  from{opacity:0; transform:translateY(18px) scale(.97); filter:blur(5px);}
+  to{opacity:1; transform:none; filter:blur(0);}
+}
+@media (max-width:560px){
+  .t-eyebrow{letter-spacing:.38em; text-indent:.38em;}
+  .t-sub{letter-spacing:.26em; text-indent:.26em;}
+}
+
+/* ---- replay intro control ---- */
+#replayIntro{position:fixed; right:6vw; bottom:max(22px, env(safe-area-inset-bottom,0px)); z-index:20;
+  display:flex; align-items:center; gap:.5em; font-size:.72rem; letter-spacing:.07em; color:var(--sandstone);
+  border:1px solid var(--line); padding:.6em 1.1em; border-radius:999px; background:rgba(11,9,6,.55);
+  backdrop-filter:blur(6px); cursor:pointer; opacity:0; pointer-events:none; transition:opacity .4s ease, color .25s ease, border-color .25s ease;}
+#replayIntro svg{width:13px; height:13px; display:block;}
+body.intro-done #replayIntro{opacity:.7; pointer-events:auto;}
+#replayIntro:hover{opacity:1; color:var(--warm); border-color:var(--gold);}
+@media (max-width:720px){#replayIntro span{display:none;} #replayIntro{padding:.6em; right:5vw;}}
+
+/* ---- intro sequence: video, black, type, hero ---- */
+#intro .blackout{position:absolute; inset:0; background:#000; opacity:0; pointer-events:none;}
+#intro.black .blackout,#intro.type .blackout{opacity:1; transition:opacity .3s linear;}
+#intro .veil{background:none;}
+.intro-title{visibility:hidden;} #intro.type .intro-title{visibility:visible;}
+#intro .t-line{animation:none;}
+#intro.type .t-line{animation:tFadeUp 1.2s cubic-bezier(.16,.84,.44,1) both;}
+#intro .t-rule{width:min(240px,50vw); height:1px; background:#ee8a24; margin-bottom:22px;}
+#intro.type .t-rule{animation:tRule .9s ease both;}
+@keyframes tRule{from{opacity:0; transform:scaleX(0);}to{opacity:1; transform:none;}}
+.t-main span{display:inline-block; background:linear-gradient(140deg,#f8e6ba,#dba656 40%,#8c5c22 70%,#f1d194); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.t-main{background:none; animation:none; opacity:1;}
+.t-support{margin-top:1.8em; font-size:clamp(.62rem,1.2vw,.85rem); letter-spacing:.24em; text-transform:uppercase; color:#d9c6a5; line-height:2;}
+#intro.type .t-eyebrow{animation-delay:.5s;}
+#intro.type .t-main span{animation-delay:1s;}
+#intro.type .t-main span+span{animation-delay:1.3s;}
+#intro.type .t-sub{animation-delay:2s;}
+#intro.type .t-support{animation-delay:2.7s;}
+#intro.fading{animation:introFadeOut 1.15s ease forwards; pointer-events:none;}
+#intro.fading.quick{animation-duration:.4s;}
+/* hero layers arrive in order: desert, artifact, navigation */
+#hero .bg,.nav{transition:opacity 1.2s ease, background-color .3s;}
+body.intro-playing #hero .bg,body.intro-playing #hero #core,body.intro-playing #hero .core-fallback,body.intro-playing .nav{opacity:0; transition:none;}
+.nav{transition-delay:1.4s,0s;} #hero #core{transition-delay:.7s;}
+@media (prefers-reduced-motion:reduce){#intro.type .t-line{animation:none; opacity:1;}}
+#intro .veil{gap:12px; flex-wrap:wrap; align-content:flex-end; padding-bottom:max(9vh,env(safe-area-inset-bottom,0px));}
+#intro #soundToggle[aria-pressed="true"]{opacity:1; border-color:#ee8a24;}
+#intro.black #soundToggle,#intro.type #soundToggle,#intro.fading #soundToggle{display:none;}
+</style>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/alien-artifact.css">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
+</head>
+<body>
+<a class="skiplink" href="#about">Skip to content</a>
+
+<div id="intro">
+  <video id="introVideo" muted playsinline preload="auto" poster="assets/intro-poster.jpg"></video>
+  <div class="blackout"></div>
+  <div class="intro-title">
+    <div class="t-line t-rule"></div>
+    <div class="t-line t-eyebrow">Welcome to</div>
+    <div class="t-main"><span class="t-line">Om</span> <span class="t-line">Nikam’s</span></div>
+    <div class="t-line t-sub">Arrakis</div>
+    <div class="t-line t-support">Full Stack Developer · AI Enthusiast · Problem Solver</div>
+  </div>
+  <div class="veil"><button class="skip" id="soundToggle" type="button" aria-pressed="false">Sound off</button><button class="skip" id="skipIntro">Enter site</button></div>
+</div>
+
+<button id="replayIntro" title="Replay intro" aria-label="Replay intro">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3.2-6.9"/><path d="M21 3v6h-6"/></svg>
+  <span>Replay intro</span>
+</button>
+
+<canvas id="spice" aria-hidden="true"></canvas>
+
+<div id="site">
+<header>
+  <nav class="nav" aria-label="Main">
+    <a class="mark" href="#hero">Om Nikam<span>’s Arrakis</span></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
+    <ul class="menu" id="menu">
+      <li><a href="#hero">Home</a></li><li><a href="#about">About</a></li><li><a href="#work">Projects</a></li>
+      <li><a href="#skills">Skills</a></li><li><a href="#journey">Journey</a></li><li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<section id="hero" aria-labelledby="hero-title">
+  <div class="bg"><img src="assets/img/arrakis-bg.webp" alt="" decoding="async"></div>
+  <div class="core-fallback" aria-hidden="true"><i></i><i></i><i></i></div>
+  <canvas id="core" role="img" aria-label="A floating, continuously morphing metal artifact with a glowing amber core and orbiting rings"></canvas>
+  <div class="rail-mark" aria-hidden="true"><span>Arrakis</span></div>
+  <div class="hero-ui">
+    <div class="hero-copy">
+      <p class="hello rise" style="--d:.3s">Hello, I’m</p>
+      <h1 id="hero-title" class="rise" style="--d:.45s">Om <em>Nikam</em></h1>
+      <div class="divider rise" style="--d:.55s" aria-hidden="true">✦</div>
+      <p class="role rise" style="--d:.62s"><span>Full Stack Developer</span><span>AI Enthusiast</span><span>Problem Solver</span></p>
+      <p class="intro-text rise" style="--d:.72s">“Build something extraordinary...”</p>
+      <div class="actions rise" style="--d:.85s"><a class="btn" href="#work"><span>Explore my work →</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" aria-labelledby="about-title">
+  <div class="bg"></div>
+  <div class="wrap about">
+    <figure class="plate reveal"><div class="crop"><img src="assets/img/about-worm.webp" width="736" height="1104" alt="Illustration of a lone traveller facing a sandworm beneath a pale sun" loading="lazy" decoding="async"></div></figure>
+    <div class="reveal" style="--d:.12s">
+      <p class="kicker">About</p>
+      <h2 id="about-title">Practical systems,<br><em>built to be used.</em></h2>
+      <p class="lede">I’m Om Anil Nikam, a developer from Ghatkopar, Mumbai, working where software meets everyday problems.</p>
+      <p class="body">I studied Computer Technology at Ratan Tata Maharashtra State Skills University, Kharghar. My interests are software development, artificial intelligence and web technologies.</p>
+      <p class="body">My project work has explored automating attendance, coordinating university capstone projects and running a live, multi-user cricket auction.</p>
+      <ul class="threads">
+        <li><b>Vision</b><span>Attendance automation from CCTV footage and face recognition.</span></li>
+        <li><b>Web</b><span>A portal with separate Student, Faculty and Admin roles.</span></li>
+        <li><b>Real time</b><span>An auction platform with admin, team-owner and projector views.</span></li>
+        <li><b>Data</b><span>Python data libraries, MySQL and MongoDB.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="work" aria-labelledby="work-title">
+  <div class="bg"></div>
+  <div class="wrap">
+    <div class="reveal"><p class="kicker">Selected work</p><h2 id="work-title">Four projects,<br><em>one thread.</em></h2></div>
+    <div class="cards reveal" role="tablist" aria-label="Projects">
+        <button class="card" role="tab" id="tab-aucto" aria-controls="p-aucto" aria-selected="true">
+          <span class="art"><img src="assets/img/art-rider.webp" style="object-position:38% 50%" alt="" loading="lazy" decoding="async"></span>
+          <svg class="glyph" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M24 4 41 14v20L24 44 7 34V14Z"/><path d="M15 29l7-7 5 5 7-9"/><path d="M28 18h6v6"/></svg>
+          <span class="name">AUCTO 11<small>Live auction</small></span>
+        </button>
+        <button class="card" role="tab" id="tab-attend" aria-controls="p-attend" aria-selected="false">
+          <span class="art"><img src="assets/project-poster.jpg" style="object-position:50% 40%" alt="" loading="lazy" decoding="async"></span>
+          <svg class="glyph" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 16V6h10M32 6h10v10M42 32v10H32M16 42H6V32"/><circle cx="24" cy="20" r="6"/><path d="M13 36c2-6 6-8 11-8s9 2 11 8"/></svg>
+          <span class="name">Smart Attendance<small>Computer vision</small></span>
+        </button>
+        <button class="card" role="tab" id="tab-capstone" aria-controls="p-capstone" aria-selected="false">
+          <span class="art"><img src="assets/img/art-climbers.webp" style="object-position:50% 62%" alt="" loading="lazy" decoding="async"></span>
+          <svg class="glyph" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="24" cy="10" r="5"/><circle cx="10" cy="36" r="5"/><circle cx="38" cy="36" r="5"/><path d="M21 14 13 32M27 14l8 18M15 36h18"/></svg>
+          <span class="name">Capstone Portal<small>Role-based app</small></span>
+        </button>
+        <button class="card" role="tab" id="tab-workforce" aria-controls="p-workforce" aria-selected="false">
+          <span class="art"><img src="assets/project-swirl.jpeg" style="object-position:50% 45%" alt="" loading="lazy" decoding="async"></span>
+          <svg class="glyph" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 42h36M10 42V18l12-8v32M22 22h16v20"/><path d="M15 22h2M15 28h2M15 34h2M28 29h4M28 35h4"/></svg>
+          <span class="name">Workforce AI<small>Proposed</small></span>
+        </button>
+    </div>
+    <div class="reveal">
+      <article class="panel" role="tabpanel" id="p-aucto" aria-labelledby="tab-aucto">
+        <div>
+          <span class="status">Real-time web platform</span>
+          <h3>AUCTO 11 — Cricket Auction Management</h3>
+          <p>A platform for running a live cricket player auction, with separate interfaces for administrators, team owners and an audience-facing projector screen. Previously known as RSPL / BIDMASTER.</p>
+          <ul class="features"><li>Live bidding</li><li>Purse tracking</li><li>Dynamic team registration</li><li>Player management</li><li>Right To Match</li><li>Sold / unsold reveals</li></ul>
+          <ul class="tags"><li>React</li><li>Vite</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>Socket.IO</li><li>JWT</li><li>Cloudinary</li><li>Render</li></ul>
+        </div>
+        <div><p class="flow-title">How it connects</p><ol class="flow"><li>Three interfaces<span>Admin · Team Owner · Projector, built in React</span></li><li>Express API<span>Server-side auction logic with JWT-protected access</span></li><li>Live events<span>Socket.IO keeps every connected screen in step</span></li><li>Data and media<span>PostgreSQL for records, Cloudinary for photos and logos</span></li></ol></div>
+      </article>
+      <article class="panel" role="tabpanel" id="p-attend" aria-labelledby="tab-attend">
+        <div>
+          <span class="status">Academic project</span>
+          <h3>Smart Attendance System Using CCTV</h3>
+          <p>Designed to automate student attendance from CCTV footage, using face recognition to identify students and record attendance digitally in place of manual roll calls.</p>
+          <ul class="features"><li>CCTV video input</li><li>Face detection and recognition</li><li>Digital attendance records</li></ul>
+          <ul class="tags"><li>Python</li><li>Computer Vision</li><li>CCTV feeds</li></ul>
+        </div>
+        <div><p class="flow-title">Workflow</p><ol class="flow"><li>Capture<span>CCTV cameras provide frames</span></li><li>Detect<span>Faces are located in the footage</span></li><li>Match<span>Faces are compared with known student identities</span></li><li>Record<span>Attendance is logged for recognised students</span></li></ol></div>
+      </article>
+      <article class="panel" role="tabpanel" id="p-capstone" aria-labelledby="tab-capstone">
+        <div>
+          <span class="status">Web application</span>
+          <h3>Capstone Management Portal</h3>
+          <p>One place for university capstone projects, bringing students, faculty and administrators into a single managed workflow with role-based access.</p>
+          <ul class="features"><li>Project submission</li><li>Approval and rejection</li><li>Comments and ratings</li><li>Presentation management</li><li>Project tracking</li></ul>
+          <ul class="tags"><li>Role-based access control</li><li>Web application</li></ul>
+        </div>
+        <div><p class="flow-title">Three roles</p><ol class="flow"><li>Student<span>Submits a project and follows its progress</span></li><li>Faculty<span>Reviews, approves or rejects, comments and rates</span></li><li>Admin<span>Manages the capstone and presentation process</span></li></ol></div>
+      </article>
+      <article class="panel" role="tabpanel" id="p-workforce" aria-labelledby="tab-workforce">
+        <div>
+          <span class="status">Proposed industry project · Ajmera Group</span>
+          <h3>AI-Based Smart Workforce Attendance</h3>
+          <p>A proposed system that would use existing CCTV cameras to identify employees and track entry and exit across construction sites and office premises.</p>
+          <ul class="features"><li>Entry and exit tracking</li><li>Working-hour monitoring</li><li>Central dashboard</li><li>Attendance reports</li></ul>
+          <ul class="tags"><li>Python</li><li>OpenCV</li><li>Django</li><li>MySQL</li></ul>
+        </div>
+        <div><p class="flow-title">Proposed flow</p><ol class="flow"><li>Existing cameras<span>Site and office CCTV as the input</span></li><li>Recognition<span>Computer vision identifies employees</span></li><li>Records<span>Entry, exit and hours stored in MySQL</span></li><li>Dashboard<span>Django view across locations, with reports</span></li></ol></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="skills" aria-labelledby="skills-title">
+  <div class="bg"></div>
+  <div class="wrap">
+    <div class="reveal"><p class="kicker">Skills</p><h2 id="skills-title">The <em>toolkit.</em></h2></div>
+    <div class="skills"><div class="group reveal "><h3>Languages</h3><ul><li><button class="skill" type="button" data-used="Used in Smart Attendance and proposed for Workforce AI.">Python</button></li><li><button class="skill" type="button">JavaScript</button></li><li><button class="skill" type="button">HTML5</button></li><li><button class="skill" type="button">CSS3</button></li><li><button class="skill" type="button">Rust</button></li></ul></div><div class="group reveal "><h3>Data & vision</h3><ul><li><button class="skill" type="button" data-used="Proposed for the Workforce AI project.">OpenCV</button></li><li><button class="skill" type="button">Scikit-learn</button></li><li><button class="skill" type="button">NumPy</button></li><li><button class="skill" type="button">Pandas</button></li><li><button class="skill" type="button">Matplotlib</button></li></ul></div><div class="group reveal "><h3>Databases & cloud</h3><ul><li><button class="skill" type="button" data-used="Proposed for the Workforce AI project.">MySQL</button></li><li><button class="skill" type="button">MongoDB</button></li><li><button class="skill" type="button">AWS (basic)</button></li></ul></div><div class="group reveal "><h3>Tools</h3><ul><li><button class="skill" type="button" data-used="Used in AUCTO 11.">GitHub</button></li><li><button class="skill" type="button">VS Code</button></li><li><button class="skill" type="button">Figma</button></li><li><button class="skill" type="button">Google Colab</button></li><li><button class="skill" type="button">Jupyter Notebook</button></li></ul></div><div class="group reveal small"><h3>AUCTO 11 stack</h3><ul><li><button class="skill" type="button" data-used="Used in AUCTO 11.">React</button></li><li><button class="skill" type="button" data-used="Used in AUCTO 11.">Vite</button></li><li><button class="skill" type="button" data-used="Used in AUCTO 11.">Node.js</button></li><li><button class="skill" type="button" data-used="Used in AUCTO 11.">Express</button></li><li><button class="skill" type="button" data-used="Used in AUCTO 11.">PostgreSQL</button></li><li><button class="skill" type="button" data-used="Used in AUCTO 11.">Socket.IO</button></li><li><button class="skill" type="button" data-used="Used in AUCTO 11.">JWT</button></li><li><button class="skill" type="button" data-used="Used in AUCTO 11.">Cloudinary</button></li><li><button class="skill" type="button" data-used="Used in AUCTO 11.">Render</button></li></ul></div><div class="group reveal small"><h3>Ways of working</h3><ul><li><button class="skill" type="button">Problem solving</button></li><li><button class="skill" type="button">Analytical thinking</button></li><li><button class="skill" type="button">Teamwork</button></li><li><button class="skill" type="button">Time management</button></li></ul></div></div>
+    <p class="used" aria-live="polite">Hover or tap a skill to see where it appears in my projects.</p>
+  </div>
+</section>
+
+<section id="journey" aria-labelledby="journey-title">
+  <div class="bg"></div>
+  <div class="wrap">
+    <div class="reveal"><p class="kicker">Journey</p><h2 id="journey-title">Education &amp; <em>learning.</em></h2></div>
+    <div class="journey">
+      <div>
+        <h3 class="col-title">Education</h3>
+        <ol class="line">
+          <li class="reveal"><time>2024 – 2026</time><h4>B.Tech, Computer Technology</h4><p>Ratan Tata Maharashtra State Skills University, Kharghar · CGPA 6.915</p></li>
+          <li class="reveal" style="--d:.1s"><time>2022 – 2024</time><h4>HSC (PCMB)</h4><p>PVG’s Vidya Bhawan High School &amp; Junior College, Ghatkopar</p></li>
+          <li class="reveal" style="--d:.2s"><time>2016 – 2022</time><h4>SSC</h4><p>D.J. Doshi Gurukul English Medium High School, Ghatkopar · 79.80%</p></li>
+        </ol>
+      </div>
+      <div class="reveal" style="--d:.15s">
+        <h3 class="col-title">Certifications</h3>
+        <p class="certs-head">AI tools and foundations</p>
+        <ul class="certs">
+          <li>Claude Code 101<span>Anthropic</span></li>
+          <li>Claude with Google Vertex AI<span>Anthropic</span></li>
+          <li>AI Classroom Foundation Course<span>Jio Institute / JioPC · Nov 2026</span></li>
+        </ul>
+        <p class="certs-head">Code and game development</p>
+        <ul class="certs">
+          <li>Code; Without Barrier<span>Microsoft</span></li>
+          <li>A Complete Guide to Game Design<span>HPGG02</span></li>
+          <li>From Code to Creation: Mastering Game Programming<span>HPGG03</span></li>
+          <li>Generative AI Mastery: Revolutionizing Game Development<span>HPGG04</span></li>
+        </ul>
+        <p class="certs-head">Professional and entrepreneurship skills</p>
+        <ul class="certs">
+          <li>InspireBIZ — Advance<span>deAsra Foundation · Oct 2026</span></li>
+          <li>InspireBIZ — Basic<span>deAsra Foundation · Oct 2026</span></li>
+          <li>InspireLIFE<span>deAsra Foundation · Sep 2026</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" aria-labelledby="contact-title">
+  <div class="bg"><img src="assets/project-silhouette.jpeg" alt="" loading="lazy" decoding="async"></div>
+  <div class="wrap reveal">
+    <p class="kicker">Contact</p>
+    <h2 id="contact-title">Let’s build<br><em>something.</em></h2>
+    <a class="mail" href="mailto:omnikam324@gmail.com">omnikam324@gmail.com</a>
+    <div class="actions">
+      <button class="btn" type="button" id="copyMail" data-mail="omnikam324@gmail.com">Copy email</button>
+      <a class="btn" href="https://www.linkedin.com/in/om-nikam-4435232b8" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/om0987654321" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="tel:+919920994885">+91 99209 94885</a>
+    </div>
+  </div>
+  <footer><span>Om Nikam’s Arrakis</span><span>Ghatkopar, Mumbai</span></footer>
+</section>
+</main>
+</div>
+
+<script>
+(function(){
+const intro=document.getElementById('intro'), vid=document.getElementById('introVideo');
+const replayBtn=document.getElementById('replayIntro'), body=document.body, SEEN_KEY='omn_introSeen';
+let timers=[], run=0, watchdog=0;
+const later=(fn,ms)=>timers.push(setTimeout(fn,ms));
+function reset(){ run++; timers.forEach(clearTimeout); timers=[]; clearTimeout(watchdog); }
+const has=c=>intro.classList.contains(c);
+const soundBtn=document.getElementById('soundToggle'), FADE=1.2;
+let soundOn=false, raf=0;
+function label(){ soundBtn.textContent=soundOn?'Sound on':'Sound off'; soundBtn.setAttribute('aria-pressed',soundOn); }
+function silence(){ cancelAnimationFrame(raf); vid.pause(); vid.muted=true; }
+/* the video's own track, eased to zero as it reaches the final frame
+   (iOS ignores volume changes; there the sound simply stops with the video) */
+function fade(){
+  const left=vid.duration-vid.currentTime;
+  vid.volume=left<FADE?Math.max(0,Math.min(1,(left-.05)/FADE)):1;
+  if(!vid.paused) raf=requestAnimationFrame(fade);
+}
+vid.addEventListener('playing',()=>{ cancelAnimationFrame(raf); fade(); });
+soundBtn.addEventListener('click',()=>{
+  soundOn=!soundOn; vid.muted=!soundOn; label();
+  if(vid.paused && !vid.ended) vid.play().catch(()=>{ soundOn=false; vid.muted=true; label(); });
+});
+
+/* desert image and 3D artifact loaded before the reveal (3s at most) */
+function heroReady(){
+  const img=document.querySelector('#hero .bg img'), hero=document.getElementById('hero');
+  const core=new Promise(done=>{ (function check(){ hero.matches('.core-on,.core-off')?done():setTimeout(check,100); })(); });
+  return Promise.race([Promise.all([img.decode().catch(()=>{}), core]), new Promise(r=>setTimeout(r,3000))]);
+}
+function reveal(quick){
+  reset(); silence();
+  intro.classList.toggle('quick',!!quick); intro.classList.add('fading');
+  body.classList.remove('intro-playing');
+  later(()=>{ intro.classList.add('hidden'); body.classList.add('intro-done'); }, quick?400:1150);
+  try{ sessionStorage.setItem(SEEN_KEY,'1'); }catch(e){}
+}
+function blackThenType(){
+  if(has('black')||has('type')||has('fading')||has('hidden')) return;
+  reset(); const mine=run;
+  intro.classList.add('black');
+  later(()=>{
+    silence(); intro.classList.replace('black','type');
+    later(()=>heroReady().then(()=>{ if(mine===run) reveal(); }), 4600);
+  }, 1000);
+}
+/* if the video stalls or cannot load, carry on */
+function watch(){
+  clearTimeout(watchdog);
+  if(has('black')||has('type')||has('fading')||has('hidden')) return;
+  watchdog=setTimeout(()=>document.hidden?watch():blackThenType(), 8000);
+}
+function play(){
+  reset(); const mine=run;
+  body.classList.add('intro-playing'); body.classList.remove('intro-done');
+  intro.classList.remove('hidden','fading','quick','black','type');
+  if(!vid.getAttribute('src')) vid.src='assets/intro.mp4';
+  cancelAnimationFrame(raf); vid.muted=!soundOn; vid.volume=1; try{ vid.currentTime=0; }catch(e){}
+  watch();
+  const p=vid.play();
+  if(p) p.catch(()=>{
+    if(mine!==run) return;
+    if(!soundOn) return blackThenType();
+    soundOn=false; vid.muted=true; label();
+    vid.play().catch(()=>{ if(mine===run) blackThenType(); });
+  });
+}
+vid.addEventListener('timeupdate',watch);
+vid.addEventListener('ended',blackThenType);
+vid.addEventListener('error',blackThenType);
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) vid.pause(); else if( body.classList.contains('intro-playing') && vid.paused && !vid.ended && !has('type')) vid.play().catch(()=>{}); });
+document.getElementById('skipIntro').addEventListener('click',()=>reveal(true));
+replayBtn.addEventListener('click',play);
+
+let seen=false; try{ seen=sessionStorage.getItem(SEEN_KEY)==='1'; }catch(e){}
+if(seen){ intro.classList.add('hidden'); body.classList.add('intro-done'); } else play();
+})();
+</script>
+<script src="assets/js/spice.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/alien-artifact.js"></script>
+</body>
+</html>
